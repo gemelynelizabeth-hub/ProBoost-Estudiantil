@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración | ProBoost</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+
+    <style>
+        .admin-layout {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            min-height: 100vh;
+        }
+
+        .admin-sidebar {
+            background: rgba(13, 19, 41, 0.9);
+            border-right: 1px solid var(--border-color);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .admin-content {
+            padding: 3rem;
+            overflow-y: auto;
+        }
+
+        .admin-nav {
+            margin-top: 3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .admin-nav-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            color: var(--text-muted);
+            border-radius: var(--radius-sm);
+            transition: all var(--transition-fast);
+        }
+
+        .admin-nav-item:hover, .admin-nav-item.active {
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary-light);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+        }
+
+        .stat-card-title {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card-value {
+            font-size: 2rem;
+            font-family: var(--font-heading);
+            font-weight: 700;
+        }
+
+        .table-container {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background: rgba(0, 0, 0, 0.2);
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(5px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-muted);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem;
+            background: rgba(0,0,0,0.2);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <a href="index.html" class="logo">
+                <i data-lucide="rocket" class="logo-icon"></i>
+                <span>ProBoost<span class="text-gradient">.</span></span>
+            </a>
+            <div style="margin-top: 1rem; font-size: 0.8rem; color: var(--accent);">Admin Panel</div>
+
+            <nav class="admin-nav">
+                <a href="#" class="admin-nav-item active"><i data-lucide="layout-dashboard"></i> Dashboard</a>
+                <a href="#" class="admin-nav-item"><i data-lucide="package"></i> Productos</a>
+                <a href="#" class="admin-nav-item"><i data-lucide="users"></i> Usuarios</a>
+                <a href="#" class="admin-nav-item"><i data-lucide="shopping-bag"></i> Pedidos</a>
+            </nav>
+        </aside>
+
+        <!-- Content -->
+        <main class="admin-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h2>Gestión de <span class="text-gradient">Productos</span></h2>
+                <button class="btn btn-primary btn-glow" id="btn-add-product"><i data-lucide="plus"></i> Nuevo Producto</button>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-card-title">Ingresos Totales</div>
+                    <div class="stat-card-value text-gradient">$1,240.00</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-title">Productos Activos</div>
+                    <div class="stat-card-value" id="stat-products-count">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-title">Estudiantes</div>
+                    <div class="stat-card-value">128</div>
+                </div>
+            </div>
+
+            <!-- Products Table -->
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Producto</th>
+                            <th>Categoría</th>
+                            <th>Precio</th>
+                            <th>Destacado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-product-list">
+                        <!-- Rendered by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Nuevo/Editar Producto -->
+    <div class="modal-overlay" id="product-modal">
+        <div class="modal fade-in-up">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h3 id="modal-title">Añadir Producto</h3>
+                <button class="icon-btn" id="close-modal"><i data-lucide="x"></i></button>
+            </div>
+            <form id="product-form">
+                <input type="hidden" id="p-id">
+                <div class="form-group">
+                    <label>Título del Producto</label>
+                    <input type="text" class="form-control" id="p-titulo" required>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label>Categoría</label>
+                        <select class="form-control" id="p-categoria" required>
+                            <option value="Curso">Curso</option>
+                            <option value="Plantillas">Plantillas</option>
+                            <option value="E-book">E-book</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Precio (USD)</label>
+                        <input type="number" step="0.01" class="form-control" id="p-precio" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>URL de la Imagen</label>
+                    <input type="text" class="form-control" id="p-imagen" required>
+                </div>
+                <div class="form-group">
+                    <label>Descripción corta</label>
+                    <textarea class="form-control" id="p-descripcion" rows="3" required></textarea>
+                </div>
+                <div class="form-group" style="display: flex; gap: 0.5rem; align-items: center;">
+                    <input type="checkbox" id="p-destacado">
+                    <label style="margin-bottom: 0;">Destacar en la página de inicio</label>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Guardar Producto</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo | ProBoost Estudiantil</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+
+    <style>
+        .catalog-header {
+            padding: 8rem 0 3rem;
+            text-align: center;
+        }
+        
+        .filters-container {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 0.5rem 1.5rem;
+            border-radius: var(--radius-full);
+            transition: all var(--transition-fast);
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-glow glow-1" style="top: 20%;"></div>
+    <div class="bg-grid"></div>
+
+    <!-- Navbar (Same as index.html) -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i data-lucide="rocket" class="logo-icon"></i>
+                <span>ProBoost<span class="text-gradient">.</span></span>
+            </a>
+
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Inicio</a>
+                <a href="catalogo.html" class="nav-link active">Catálogo</a>
+                <a href="index.html#beneficios" class="nav-link">Beneficios</a>
+            </div>
+
+            <div class="nav-actions">
+                <button class="icon-btn cart-btn" aria-label="Carrito" id="open-cart">
+                    <i data-lucide="shopping-cart"></i>
+                    <span class="cart-badge">0</span>
+                </button>
+                <a href="dashboard.html" class="btn btn-primary btn-glow">Mi Cuenta</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="catalog-header fade-in">
+            <h1 class="section-title">Nuestro <span class="text-gradient">Catálogo</span></h1>
+            <p class="section-subtitle">Encuentra los recursos perfectos para potenciar tu vida estudiantil.</p>
+        </section>
+
+        <div class="filters-container fade-in-up" style="animation-delay: 0.2s;" id="filters">
+            <button class="filter-btn active" data-filter="all">Todos</button>
+            <button class="filter-btn" data-filter="Curso">Cursos</button>
+            <button class="filter-btn" data-filter="Plantillas">Plantillas</button>
+            <button class="filter-btn" data-filter="E-book">E-Books</button>
+        </div>
+
+        <div class="product-grid" id="full-catalog-container">
+            <!-- Products rendered via JS -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 ProBoost Estudiantil. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar Overlay (Mockup) -->
+    <div id="cart-sidebar" style="display:none; position:fixed; right:0; top:0; width:350px; height:100vh; background:var(--bg-dark); border-left:1px solid var(--border-color); z-index:1000; padding:2rem; flex-direction:column;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem;">
+            <h2>Tu Carrito</h2>
+            <button id="close-cart" class="icon-btn"><i data-lucide="x"></i></button>
+        </div>
+        <div id="cart-items" style="flex-grow:1; overflow-y:auto;">
+            <!-- Cart items render here -->
+        </div>
+        <div style="border-top:1px solid var(--border-color); padding-top:1rem;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:1rem; font-size:1.2rem; font-weight:bold;">
+                <span>Total:</span>
+                <span id="cart-total">$0.00</span>
+            </div>
+            <button class="btn btn-primary btn-glow" style="width:100%;" onclick="window.location.href='checkout.html'">Proceder al Pago</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog | ProBoost Estudiantil</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+
+    <style>
+        .blog-header {
+            padding: 8rem 0 4rem;
+            text-align: center;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .post-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            transition: all var(--transition-fast);
+        }
+
+        .post-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-light);
+        }
+
+        .post-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .post-content {
+            padding: 1.5rem;
+        }
+
+        .post-meta {
+            font-size: 0.8rem;
+            color: var(--primary-light);
+            margin-bottom: 0.5rem;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .post-title {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .post-excerpt {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-grid"></div>
+
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i data-lucide="rocket" class="logo-icon"></i>
+                <span>ProBoost<span class="text-gradient">.</span></span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Inicio</a>
+                <a href="catalogo.html" class="nav-link">Catálogo</a>
+                <a href="blog.html" class="nav-link active">Blog</a>
+            </div>
+            <div class="nav-actions">
+                <a href="dashboard.html" class="btn btn-primary btn-glow">Mi Cuenta</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="blog-header fade-in-up">
+            <h1 class="section-title">El Blog de <span class="text-gradient">ProBoost</span></h1>
+            <p class="section-subtitle">Técnicas de estudio, tecnología y consejos para hackear tu aprendizaje.</p>
+        </section>
+
+        <div class="blog-grid fade-in-up" style="animation-delay: 0.2s;">
+            <!-- Post 1 -->
+            <article class="post-card">
+                <img src="https://images.unsplash.com/photo-1517842645767-c639042777db?ixlib=rb-4.0.3" alt="Notion" class="post-img">
+                <div class="post-content">
+                    <div class="post-meta">
+                        <span><i data-lucide="calendar" style="width: 14px; height: 14px; display: inline;"></i> 12 Mayo, 2026</span>
+                        <span><i data-lucide="tag" style="width: 14px; height: 14px; display: inline;"></i> Productividad</span>
+                    </div>
+                    <h3 class="post-title">Cómo usar Notion para sacar 10 en la Universidad</h3>
+                    <p class="post-excerpt">Descubre nuestro sistema paso a paso para organizar todas tus materias y tareas en un solo lugar.</p>
+                    <a href="#" class="btn btn-secondary" style="padding: 0.5rem 1rem;">Leer más</a>
+                </div>
+            </article>
+
+            <!-- Post 2 -->
+            <article class="post-card">
+                <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?ixlib=rb-4.0.3" alt="Programación" class="post-img">
+                <div class="post-content">
+                    <div class="post-meta">
+                        <span><i data-lucide="calendar" style="width: 14px; height: 14px; display: inline;"></i> 5 Mayo, 2026</span>
+                        <span><i data-lucide="tag" style="width: 14px; height: 14px; display: inline;"></i> Tecnología</span>
+                    </div>
+                    <h3 class="post-title">Los 5 mejores lenguajes para aprender este 2026</h3>
+                    <p class="post-excerpt">Si estás pensando en estudiar programación, estos son los lenguajes que las empresas más buscan hoy.</p>
+                    <a href="#" class="btn btn-secondary" style="padding: 0.5rem 1rem;">Leer más</a>
+                </div>
+            </article>
+            
+            <!-- Post 3 -->
+            <article class="post-card">
+                <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3" alt="Finanzas" class="post-img">
+                <div class="post-content">
+                    <div class="post-meta">
+                        <span><i data-lucide="calendar" style="width: 14px; height: 14px; display: inline;"></i> 28 Abril, 2026</span>
+                        <span><i data-lucide="tag" style="width: 14px; height: 14px; display: inline;"></i> Dinero</span>
+                    </div>
+                    <h3 class="post-title">Finanzas para Estudiantes: Ahorra e invierte</h3>
+                    <p class="post-excerpt">Cómo administrar tu mesada o salario de medio tiempo para construir libertad financiera temprano.</p>
+                    <a href="#" class="btn btn-secondary" style="padding: 0.5rem 1rem;">Leer más</a>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container text-center">
+            <p style="color: var(--text-muted);">&copy; 2026 ProBoost Estudiantil. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

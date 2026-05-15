@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProBoost Estudiantil | Impulsa tu Futuro</title>
+    
+    <meta name="description" content="La plataforma líder en infoproductos para estudiantes.">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+    
+    <style>
+        /* Estilos adicionales para la sección de Precios (Suscripción) */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .pricing-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            text-align: center;
+            transition: all var(--transition-fast);
+            position: relative;
+        }
+        
+        .pricing-card.premium {
+            border-color: var(--primary);
+            background: rgba(13, 19, 41, 0.9);
+            transform: scale(1.05);
+            box-shadow: 0 10px 40px rgba(37, 99, 235, 0.2);
+        }
+        
+        .pricing-card.premium::before {
+            content: 'Más Popular';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: var(--radius-full);
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .pricing-price {
+            font-size: 3.5rem;
+            font-family: var(--font-heading);
+            font-weight: 800;
+            margin: 1.5rem 0;
+            color: white;
+        }
+        
+        .pricing-price span {
+            font-size: 1rem;
+            color: var(--text-muted);
+            font-weight: normal;
+        }
+        
+        .pricing-features {
+            text-align: left;
+            margin: 2rem 0;
+        }
+        
+        .pricing-features li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: var(--text-muted);
+        }
+        
+        .pricing-features i {
+            color: var(--primary-light);
+        }
+        
+        @media (max-width: 992px) {
+            .pricing-card.premium {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
+    <div class="bg-grid"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i data-lucide="rocket" class="logo-icon"></i>
+                <span>ProBoost<span class="text-gradient">.</span></span>
+            </a>
+
+            <div class="nav-links">
+                <a href="#inicio" class="nav-link active" id="nav-home">Inicio</a>
+                <a href="catalogo.html" class="nav-link" id="nav-catalog">Catálogo</a>
+                <a href="blog.html" class="nav-link" id="nav-blog">Blog</a>
+            </div>
+
+            <div class="nav-actions">
+                <button class="icon-btn" aria-label="Cambiar idioma" id="lang-toggle">
+                    <i data-lucide="globe"></i>
+                </button>
+                <a href="dashboard.html" class="btn btn-primary btn-glow" id="nav-account">Mi Cuenta</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="inicio" class="hero">
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <div class="badge fade-in-up" id="badge-text" style="animation-delay: 0.1s;">
+                        <span class="badge-dot"></span> Nueva plataforma educativa
+                    </div>
+                    <h1 class="hero-title fade-in-up" id="hero-title-main" style="animation-delay: 0.2s;">
+                        Desbloquea tu potencial <br>con <span class="text-gradient">ProBoost</span>
+                    </h1>
+                    <p class="hero-description fade-in-up" id="hero-desc" style="animation-delay: 0.3s;">
+                        Accede a los mejores infoproductos, cursos, plantillas y herramientas diseñadas para estudiantes que quieren destacar en la era digital.
+                    </p>
+                    <div class="hero-cta fade-in-up" style="animation-delay: 0.4s;">
+                        <a href="catalogo.html" class="btn btn-primary btn-lg btn-glow" id="hero-cta-main">Explorar Catálogo <i data-lucide="arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="hero-visual fade-in" style="animation-delay: 0.3s;">
+                    <div class="hero-card glass-panel floating">
+                        <div class="card-header">
+                            <div class="window-controls">
+                                <span></span><span></span><span></span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="mock-code">
+                                <span class="c-keyword">const</span> <span class="c-var">estudiante</span> = <span class="c-keyword">new</span> <span class="c-class">ProBoostUser</span>();<br>
+                                <span class="c-var">estudiante</span>.<span class="c-func">aprender</span>({<br>
+                                &nbsp;&nbsp;habilidades: [<span class="c-string">'Tech'</span>, <span class="c-string">'Productividad'</span>],<br>
+                                &nbsp;&nbsp;velocidad: <span class="c-number">100</span><br>
+                                });<br>
+                                <span class="c-func">console</span>.<span class="c-func">log</span>(<span class="c-string">"¡Éxito garantizado!"</span>);
+                            </div>
+                        </div>
+                    </div>
+                    <div class="floating-icon icon-1"><i data-lucide="code"></i></div>
+                    <div class="floating-icon icon-2"><i data-lucide="book-open"></i></div>
+                    <div class="floating-icon icon-3"><i data-lucide="zap"></i></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Productos Destacados -->
+        <section id="destacados" class="section">
+            <div class="container">
+                <div class="section-header text-center">
+                    <h2 class="section-title">Productos <span class="text-gradient">Destacados</span></h2>
+                    <p class="section-subtitle">Aprovecha el sistema de recomendación IA (simulado) para encontrar lo que necesitas.</p>
+                </div>
+                
+                <div class="product-grid" id="featured-products-container">
+                    <!-- Products rendered via JS -->
+                </div>
+                
+                <div class="text-center" style="margin-top: 3rem;">
+                    <a href="catalogo.html" class="btn btn-secondary">Ver todo el catálogo</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing / Suscripción -->
+        <section id="suscripcion" class="section" style="background: rgba(0,0,0,0.3);">
+            <div class="container">
+                <div class="section-header text-center">
+                    <h2 class="section-title">Impulso <span class="text-gradient">Total</span></h2>
+                    <p class="section-subtitle">Compra individualmente o suscríbete para tener acceso ilimitado a todos nuestros recursos.</p>
+                </div>
+                
+                <div class="pricing-grid">
+                    <!-- Pago Único -->
+                    <div class="pricing-card">
+                        <h3>A la Carta</h3>
+                        <p style="color: var(--text-muted);">Compra solo lo que necesitas</p>
+                        <div class="pricing-price">Pago Único</div>
+                        <ul class="pricing-features">
+                            <li><i data-lucide="check"></i> Acceso de por vida al producto</li>
+                            <li><i data-lucide="check"></i> Actualizaciones incluidas</li>
+                            <li><i data-lucide="x" style="color: #ef4444;"></i> Acceso a futuros lanzamientos</li>
+                        </ul>
+                        <a href="catalogo.html" class="btn btn-secondary" style="width: 100%;">Ir al Catálogo</a>
+                    </div>
+                    
+                    <!-- Premium -->
+                    <div class="pricing-card premium">
+                        <h3 class="text-gradient">ProBoost Premium</h3>
+                        <p style="color: var(--text-muted);">El "Netflix" de la educación</p>
+                        <div class="pricing-price">$19<span>.99/mes</span></div>
+                        <ul class="pricing-features">
+                            <li><i data-lucide="check"></i> <strong>Acceso a TODO el catálogo</strong></li>
+                            <li><i data-lucide="check"></i> Descargas ilimitadas de plantillas</li>
+                            <li><i data-lucide="check"></i> Acceso inmediato a nuevos cursos</li>
+                            <li><i data-lucide="check"></i> Soporte VIP 24/7</li>
+                        </ul>
+                        <a href="checkout.html" class="btn btn-primary btn-glow" style="width: 100%;">Suscribirse Ahora</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col brand-col">
+                    <a href="#" class="logo">
+                        <i data-lucide="rocket" class="logo-icon"></i>
+                        <span>ProBoost<span class="text-gradient">.</span></span>
+                    </a>
+                </div>
+                <div class="footer-col">
+                    <h3 class="footer-title">Enlaces</h3>
+                    <ul class="footer-links">
+                        <li><a href="catalogo.html">Catálogo</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="admin.html" style="color: var(--accent);">Admin Panel</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3 class="footer-title">Afiliados</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Gana dinero recomendando</a></li>
+                        <li><a href="#">Panel de afiliado</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 ProBoost Estudiantil.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/i18n.js"></script>
+</body>
+</html>

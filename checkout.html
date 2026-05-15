@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout Segura | ProBoost Estudiantil</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+
+    <style>
+        .checkout-layout {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 4rem;
+            padding: 8rem 0 4rem;
+        }
+
+        .checkout-form-container {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 3rem;
+        }
+
+        .checkout-summary {
+            background: rgba(13, 19, 41, 0.8);
+            border: 1px solid var(--primary-glow);
+            border-radius: var(--radius-lg);
+            padding: 3rem;
+            height: fit-content;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            color: white;
+            font-family: inherit;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        /* Payment Methods */
+        .payment-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .payment-method {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .payment-method.selected {
+            border-color: var(--primary);
+            background: rgba(37, 99, 235, 0.1);
+        }
+
+        .payment-icon {
+            font-size: 1.5rem;
+            color: var(--text-main);
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-top: 2rem;
+            font-family: var(--font-heading);
+        }
+
+        @media (max-width: 992px) {
+            .checkout-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-glow glow-2" style="top: 10%; right: 10%;"></div>
+    
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo" style="justify-content: center;">
+                <i data-lucide="rocket" class="logo-icon"></i>
+                <span>ProBoost<span class="text-gradient">.</span> Checkout Seguro</span>
+            </a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="checkout-layout">
+            <!-- Formulario de Datos y Pago -->
+            <div class="checkout-form-container">
+                <h2 style="margin-bottom: 2rem; font-size: 1.8rem;">Detalles de Facturación</h2>
+                
+                <form id="checkout-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Nombre</label>
+                            <input type="text" class="form-control" required placeholder="Tu nombre">
+                        </div>
+                        <div class="form-group">
+                            <label>Apellido</label>
+                            <input type="text" class="form-control" required placeholder="Tu apellido">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Correo Electrónico (Para enviar los productos)</label>
+                        <input type="email" class="form-control" required placeholder="estudiante@ejemplo.com">
+                    </div>
+
+                    <h3 style="margin: 3rem 0 1.5rem;">Método de Pago</h3>
+                    <div class="payment-methods">
+                        <label class="payment-method selected" id="method-paypal">
+                            <input type="radio" name="payment" value="paypal" checked style="display:none;">
+                            <i data-lucide="credit-card" class="payment-icon"></i>
+                            <div>
+                                <h4 style="margin:0;">PayPal / Tarjeta de Crédito</h4>
+                                <span style="font-size: 0.8rem; color: var(--text-muted);">Pago seguro instantáneo</span>
+                            </div>
+                        </label>
+                        
+                        <label class="payment-method" id="method-transfer">
+                            <input type="radio" name="payment" value="transferencia" style="display:none;">
+                            <i data-lucide="landmark" class="payment-icon"></i>
+                            <div>
+                                <h4 style="margin:0;">Transferencia Bancaria</h4>
+                                <span style="font-size: 0.8rem; color: var(--text-muted);">Aprobación manual requerida</span>
+                            </div>
+                        </label>
+                    </div>
+
+                    <!-- Mensaje para Transferencia -->
+                    <div id="transfer-instructions" style="display: none; margin-top: 1.5rem; padding: 1.5rem; background: rgba(0,0,0,0.3); border-radius: var(--radius-sm); border-left: 3px solid var(--accent);">
+                        <p style="margin-bottom: 0.5rem; font-weight: 600;">Instrucciones para depósito:</p>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">Banco Central - Cuenta: 123456789<br>Nombre: ProBoost LLC<br>Envía tu comprobante a pagos@proboost.com</p>
+                    </div>
+
+                </form>
+            </div>
+
+            <!-- Resumen de Orden -->
+            <div class="checkout-summary">
+                <h3 style="margin-bottom: 2rem;">Resumen del Pedido</h3>
+                
+                <div id="checkout-items">
+                    <!-- JS renders this -->
+                </div>
+                
+                <div class="summary-total">
+                    <span>Total a pagar</span>
+                    <span id="checkout-total">$0.00</span>
+                </div>
+
+                <button class="btn btn-primary btn-glow" style="width: 100%; margin-top: 2rem;" onclick="procesarPago()">
+                    Completar Pedido <i data-lucide="lock"></i>
+                </button>
+                <p style="text-align: center; font-size: 0.8rem; color: var(--text-muted); margin-top: 1rem;">
+                    Al completar la compra aceptas nuestros Términos de Servicio.
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+
+        // Lógica visual de métodos de pago
+        const methods = document.querySelectorAll('.payment-method');
+        const transferInfo = document.getElementById('transfer-instructions');
+
+        methods.forEach(method => {
+            method.addEventListener('click', () => {
+                methods.forEach(m => m.classList.remove('selected'));
+                method.classList.add('selected');
+                
+                const value = method.querySelector('input').value;
+                if(value === 'transferencia') {
+                    transferInfo.style.display = 'block';
+                } else {
+                    transferInfo.style.display = 'none';
+                }
+            });
+        });
+
+        // Renderizar items del carrito
+        function cargarResumen() {
+            const carrito = JSON.parse(localStorage.getItem('proboost_cart')) || [];
+            const container = document.getElementById('checkout-items');
+            const totalEl = document.getElementById('checkout-total');
+            
+            if (carrito.length === 0) {
+                container.innerHTML = '<p>Tu carrito está vacío.</p>';
+                return;
+            }
+
+            let total = 0;
+            container.innerHTML = '';
+            
+            carrito.forEach(item => {
+                total += (item.precio * item.cantidad);
+                container.innerHTML += `
+                    <div class="summary-item">
+                        <div>
+                            <div style="font-weight: 500;">${item.titulo}</div>
+                            <div style="font-size: 0.8rem; color: var(--text-muted);">Cant: ${item.cantidad}</div>
+                        </div>
+                        <div style="font-weight: 600;">$${(item.precio * item.cantidad).toFixed(2)}</div>
+                    </div>
+                `;
+            });
+            
+            totalEl.textContent = '$' + total.toFixed(2);
+        }
+
+        cargarResumen();
+
+        function procesarPago() {
+            const form = document.getElementById('checkout-form');
+            if(!form.checkValidity()) {
+                alert("Por favor completa tus datos de facturación.");
+                return;
+            }
+
+            const method = document.querySelector('input[name="payment"]:checked').value;
+            if(method === 'paypal') {
+                alert("Redirigiendo a la pasarela segura de PayPal... (Simulación)");
+                setTimeout(() => {
+                    alert("¡Pago exitoso! Tus infoproductos ya están disponibles en tu cuenta.");
+                    localStorage.setItem('proboost_cart', '[]'); // Limpiar carrito
+                    window.location.href = 'dashboard.html';
+                }, 1500);
+            } else {
+                alert("Tu orden ha sido registrada. Por favor envía tu comprobante de transferencia bancaria.");
+                localStorage.setItem('proboost_cart', '[]');
+                window.location.href = 'dashboard.html';
+            }
+        }
+    </script>
+</body>
+</html>
